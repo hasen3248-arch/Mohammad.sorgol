@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>دعوة زفاف</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Cairo',sans-serif;
+      background:linear-gradient(to bottom,#ffffff,#dff6ff);
+      overflow-x:hidden;
+      color:#033b52;
+      position:relative;
+    }
+
+    /* START SCREEN */
+
+    #welcomeScreen{
+
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100vh;
+
+      background:
+      rgba(5,102,141,0.45);
+
+      backdrop-filter:blur(10px);
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      z-index:99999;
+
+      transition:1s;
+    }
+
+    .welcome-box{
+
+      background:rgba(255,255,255,0.15);
+
+      border:1px solid rgba(255,255,255,0.3);
+
+      padding:50px 35px;
+
+      border-radius:30px;
+
+      text-align:center;
+
+      color:white;
+
+      width:90%;
+      max-width:450px;
+
+      box-shadow:
+      0 10px 40px rgba(0,0,0,0.2);
+
+      animation:fadeUp 1.5s ease;
+    }
+
+    .welcome-box h1{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .welcome-box p{
+      line-height:2;
+      font-size:18px;
+      margin-bottom:30px;
+    }
+
+    #startBtn{
+
+      border:none;
+
+      background:white;
+
+      color:#05668D;
+
+      padding:15px 40px;
+
+      border-radius:50px;
+
+      font-size:18px;
+
+      cursor:pointer;
+
+      font-weight:bold;
+
+      transition:0.3s;
+    }
+
+    #startBtn:hover{
+
+      transform:scale(1.05);
+
+      background:#dff6ff;
+    }
+
+    @keyframes fadeUp{
+
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    /* FLOATING HEARTS */
+
+    .heart{
+      position:fixed;
+      bottom:-20px;
+      color:rgba(5,102,141,0.25);
+      animation:floatUp linear forwards;
+      pointer-events:none;
+      z-index:999;
+    }
+
+    @keyframes floatUp{
+
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+
+    }
+
+    /* HERO */
+
+    header{
+      height:100vh;
+
+      background:
+      linear-gradient(rgba(5,102,141,0.45),rgba(5,102,141,0.45)),
+      url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop') center/cover;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      text-align:center;
+
+      color:white;
+
+      padding:20px;
+
+      position:relative;
+    }
+
+    .hero{
+      animation:fadeIn 2s ease;
+      max-width:800px;
+    }
+
+    .hero h1{
+      font-size:75px;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      font-size:24px;
+      line-height:2;
+    }
+
+    @keyframes fadeIn{
+
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    /* LANGUAGES */
+
+    .lang-switch{
+      position:absolute;
+      top:20px;
+      right:20px;
+      z-index:10;
+    }
+
+    .lang-switch button{
+
+      border:none;
+
+      margin:3px;
+
+      padding:10px 18px;
+
+      border-radius:30px;
+
+      background:white;
+
+      color:#05668D;
+
+      cursor:pointer;
+
+      font-weight:bold;
+
+      transition:0.3s;
+    }
+
+    .lang-switch button:hover{
+
+      background:#05668D;
+
+      color:white;
+    }
+
+    /* SECTIONS */
+
+    section{
+      padding:90px 20px;
+      text-align:center;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+    }
+
+    h2{
+      font-size:45px;
+      margin-bottom:20px;
+      color:#05668D;
+    }
+
+    .text{
+      max-width:750px;
+      margin:auto;
+      line-height:2;
+      color:#444;
+      font-size:18px;
+    }
+
+    /* DETAILS */
+
+    .details{
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(250px,1fr));
+
+      gap:25px;
+
+      margin-top:50px;
+    }
+
+    .card{
+
+      background:white;
+
+      padding:35px;
+
+      border-radius:25px;
+
+      border:2px solid #ccefff;
+
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#05668D;
+    }
+
+    .map-btn{
+
+      display:inline-block;
+
+      margin-top:15px;
+
+      padding:12px 25px;
+
+      background:#05668D;
+
+      color:white;
+
+      border-radius:40px;
+
+      text-decoration:none;
+
+      transition:0.3s;
+    }
+
+    .map-btn:hover{
+      background:#0284b3;
+    }
+
+    /* COUNTDOWN */
+
+    .countdown{
+
+      display:flex;
+
+      justify-content:center;
+
+      gap:20px;
+
+      flex-wrap:wrap;
+
+      margin-top:50px;
+    }
+
+    .time-box{
+
+      width:120px;
+      height:120px;
+
+      background:#05668D;
+
+      color:white;
+
+      border-radius:20px;
+
+      display:flex;
+
+      flex-direction:column;
+
+      justify-content:center;
+
+      align-items:center;
+    }
+
+    .time-box span{
+      font-size:35px;
+      font-weight:bold;
+    }
+
+    /* GALLERY */
+
+    .gallery{
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(280px,1fr));
+
+      gap:20px;
+
+      margin-top:50px;
+    }
+
+    .gallery img{
+
+      width:100%;
+
+      height:350px;
+
+      object-fit:cover;
+
+      border-radius:25px;
+
+      transition:0.4s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+    }
+
+    /* RSVP */
+
+    .rsvp-box{
+
+      background:
+      linear-gradient(135deg,#05668D,#4cc9f0);
+
+      color:white;
+
+      padding:50px 30px;
+
+      border-radius:30px;
+    }
+
+    form{
+      margin-top:30px;
+    }
+
+    input{
+
+      width:100%;
+
+      max-width:500px;
+
+      display:block;
+
+      margin:12px auto;
+
+      padding:15px;
+
+      border:none;
+
+      border-radius:15px;
+
+      font-size:16px;
+    }
+
+    .submit-btn{
+
+      padding:15px 35px;
+
+      border:none;
+
+      border-radius:40px;
+
+      background:white;
+
+      color:#05668D;
+
+      font-weight:bold;
+
+      cursor:pointer;
+
+      margin-top:10px;
+
+      transition:0.3s;
+
+      font-size:16px;
+    }
+
+    .submit-btn:hover{
+      background:#dff6ff;
+    }
+
+    /* FOOTER */
+
+    footer{
+
+      background:#dff6ff;
+
+      text-align:center;
+
+      padding:30px;
+
+      color:#05668D;
+
+      margin-top:70px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:48px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      h2{
+        font-size:35px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- START SCREEN -->
+
+  <div id="welcomeScreen">
+
+    <div class="welcome-box">
+
+      <h1>💙 مفاجأة خاصة 💙</h1>
+
+      <p>
+        أهلاً بكم في دعوتنا الخاصة<br>
+        اضغط على زر البدء للدخول
+      </p>
+
+      <button id="startBtn">
+        ✨ بدء
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- MUSIC -->
+
+  <audio id="weddingMusic" loop>
+    <source src="حسين الجسمي إدخلي عمري 2021 Hussain Al Jassmi Edkhely Omri.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- HERO -->
+
+  <header>
+
+    <!-- LANGUAGE -->
+
+    <div class="lang-switch">
+
+      <button onclick="setLanguage('ar')">العربية</button>
+
+      <button onclick="setLanguage('en')">English</button>
+
+      <button onclick="setLanguage('ku')">کوردی</button>
+
+    </div>
+
+    <div class="hero">
+
+      <h1 id="title">محمد & سوركول</h1>
+
+      <p id="subtitle">
+
+        بكل حب وفرح<br>
+
+        ندعوكم لحضور حفل زفافنا<br><br>
+
+        الاحد 07 يونيو 2026
+
+      </p>
+
+    </div>
+
+  </header>
+
+  <!-- STORY -->
+
+  <section>
+
+    <div class="container">
+
+      <h2 id="storyTitle">قصتنا</h2>
+
+      <p class="text" id="storyText">
+
+        بدأ كل شيء بلقاء بسيط تحول إلى أجمل قصة حب،
+        واليوم نبدأ فصلًا جديدًا من حياتنا ❤️
+
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- DETAILS -->
+
+  <section style="background:white;">
+
+    <div class="container">
+
+      <h2 id="detailsTitle">تفاصيل الحفل</h2>
+
+      <div class="details">
+
+        <div class="card">
+
+          <h3 id="dateTitle">التاريخ</h3>
+
+          <p>07 / 06 / 2026</p>
+
+        </div>
+
+        <div class="card">
+
+          <h3 id="timeTitle">الوقت</h3>
+
+          <p>07:00 مساءً</p>
+
+        </div>
+
+        <div class="card">
+
+          <h3 id="locationTitle">الموقع</h3>
+
+          <p> اربيل ,شداي ,قاعة شادي قرب بنزينخانه هوكر</p>
+
+          <a href="https://maps.app.goo.gl/Rn9Jfn4JqEAFJTtq9"
+          target="_blank"
+          class="map-btn"
+          id="mapBtn">
+
+            فتح الموقع
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COUNTDOWN -->
+
+  <section>
+
+    <div class="container">
+
+      <h2 id="countTitle">العد التنازلي</h2>
+
+      <div class="countdown">
+
+        <div class="time-box">
+
+          <span id="days">0</span>
+
+          <small>يوم</small>
+
+        </div>
+
+        <div class="time-box">
+
+          <span id="hours">0</span>
+
+          <small>ساعة</small>
+
+        </div>
+
+        <div class="time-box">
+
+          <span id="minutes">0</span>
+
+          <small>دقيقة</small>
+
+        </div>
+
+        <div class="time-box">
+
+          <span id="seconds">0</span>
+
+          <small>ثانية</small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section style="background:white;">
+
+    <div class="container">
+
+      <h2 id="galleryTitle">الصور</h2>
+
+      <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop">
+
+
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1200&auto=format&fit=crop">
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- RSVP -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="rsvp-box">
+
+        <h2 id="rsvpTitle">تأكيد الحضور</h2>
+
+        <p id="rsvpText">
+
+          اكتب اسمك وعدد الأشخاص وسيتم إرسال رسالة واتساب مباشرة 💙
+
+        </p>
+
+        <form onsubmit="sendWhatsApp(event)">
+
+          <input type="text"
+          id="nameInput"
+          placeholder="اكتب اسمك"
+          required>
+
+          <input type="number"
+          id="peopleInput"
+          placeholder="عدد الأشخاص"
+          required>
+
+          <button type="submit"
+          class="submit-btn">
+
+            إرسال التأكيد
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer id="footerText">
+
+    صنع بكل حب 💙
+
+  </footer>
+
+  <!-- SCRIPT -->
+
+  <script>
+
+    // START BUTTON + MUSIC
+
+    const startBtn =
+    document.getElementById("startBtn");
+
+    const music =
+    document.getElementById("weddingMusic");
+
+    const welcomeScreen =
+    document.getElementById("welcomeScreen");
+
+    startBtn.addEventListener("click", () => {
+
+      music.play();
+
+      welcomeScreen.style.opacity = "0";
+
+      setTimeout(() => {
+
+        welcomeScreen.style.display = "none";
+
+      },1000);
+
+    });
+
+    // HEARTS
+
+    function createHeart(){
+
+      const heart =
+      document.createElement("div");
+
+      heart.classList.add("heart");
+
+      heart.innerHTML = "💙";
+
+      heart.style.left =
+      Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+      Math.random() * 20 + 15 + "px";
+
+      heart.style.animationDuration =
+      Math.random() * 5 + 5 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+
+        heart.remove();
+
+      },10000);
+
+    }
+
+    setInterval(createHeart,400);
+
+    // WHATSAPP RSVP
+
+    function sendWhatsApp(e){
+
+      e.preventDefault();
+
+      const name =
+      document.getElementById("nameInput").value;
+
+      const people =
+      document.getElementById("peopleInput").value;
+
+      // ضع رقمك هنا
+
+      const phone =
+      "9647512428421";
+
+      const message =
+      `مرحباً 💙
+الاسم: ${name}
+عدد الأشخاص: ${people}
+تم تأكيد الحضور 🎉`;
+
+      const url =
+      `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+      window.open(url,"_blank");
+
+    }
+
+    // COUNTDOWN
+
+    const weddingDate =
+    new Date("June 7, 2026 19:00:00").getTime();
+    setInterval(() => {
+
+      const now =
+      new Date().getTime();
+
+      const distance =
+      weddingDate - now;
+
+      const days =
+      Math.floor(distance /
+      (1000 * 60 * 60 * 24));
+
+      const hours =
+      Math.floor((distance %
+      (1000 * 60 * 60 * 24)) /
+      (1000 * 60 * 60));
+
+      const minutes =
+      Math.floor((distance %
+      (1000 * 60 * 60)) /
+      (1000 * 60));
+
+      const seconds =
+      Math.floor((distance %
+      (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerHTML = days;
+      document.getElementById("hours").innerHTML = hours;
+      document.getElementById("minutes").innerHTML = minutes;
+      document.getElementById("seconds").innerHTML = seconds;
+
+    },1000);
+
+    // LANGUAGES
+
+    const translations = {
+
+      ar:{
+
+        title:"محمد & سوركول",
+
+        subtitle:"بكل حب وفرح<br>ندعوكم لحضور حفل زفافنا<br><br>الاحد 07 يونيو 2026",
+
+        storyTitle:"قصتنا",
+
+        storyText:"بدأ كل شيء بلقاء بسيط تحول إلى أجمل قصة حب ❤️",
+
+        detailsTitle:"تفاصيل الحفل",
+
+        dateTitle:"التاريخ",
+
+        timeTitle:"الوقت",
+
+        locationTitle:"الموقع",
+
+        mapBtn:"فتح الموقع",
+
+        countTitle:"العد التنازلي",
+
+        galleryTitle:"الصور",
+
+        rsvpTitle:"تأكيد الحضور",
+
+        rsvpText:"اكتب اسمك وعدد الأشخاص وسيتم إرسال رسالة واتساب 💙",
+
+        footerText:"صنع بكل حب 💙"
+
+      },
+
+      en:{
+
+        title:"Mohammed & Sorgul",
+
+        subtitle:"We invite you to our wedding celebration 💙",
+
+        storyTitle:"Our Story",
+
+        storyText:"A beautiful love story started here 💙",
+
+        detailsTitle:"Wedding Details",
+
+        dateTitle:"Date",
+
+        timeTitle:"Time",
+
+        locationTitle:"Location",
+
+        mapBtn:"Open Location",
+
+        countTitle:"Countdown",
+
+        galleryTitle:"Gallery",
+
+        rsvpTitle:"RSVP",
+
+        rsvpText:"Write your name and guests number 💙",
+
+        footerText:"Made with love 💙"
+
+      },
+
+      ku:{
+
+        title:"محمد & سوركول",
+
+        subtitle:"بانگهێشتتان دەکەین بۆ ئاهەنگی هاوسەرگیریمان 💙",
+
+        storyTitle:"چیرۆکی ئێمە",
+
+        storyText:"جوانترین چیرۆکی خۆشەویستی 💙",
+
+        detailsTitle:"وردەکاری ئاهەنگ",
+
+        dateTitle:"بەروار",
+
+        timeTitle:"کات",
+
+        locationTitle:"شوێن",
+
+        mapBtn:"کردنەوەی شوێن",
+
+        countTitle:"کاتژمێری پاشماوە",
+
+        galleryTitle:"وێنەکان",
+
+        rsvpTitle:"دڵنیابوونەوەی بەشداری",
+
+        rsvpText:"ناو و ژمارەی کەسان بنووسە 💙",
+
+        footerText:"بە خۆشەویستی 💙"
+
+      }
+
+    };
+
+    function setLanguage(lang){
+
+      document.getElementById("title").innerHTML =
+      translations[lang].title;
+
+      document.getElementById("subtitle").innerHTML =
+      translations[lang].subtitle;
+
+      document.getElementById("storyTitle").innerHTML =
+      translations[lang].storyTitle;
+
+      document.getElementById("storyText").innerHTML =
+      translations[lang].storyText;
+
+      document.getElementById("detailsTitle").innerHTML =
+      translations[lang].detailsTitle;
+
+      document.getElementById("dateTitle").innerHTML =
+      translations[lang].dateTitle;
+
+      document.getElementById("timeTitle").innerHTML =
+      translations[lang].timeTitle;
+
+      document.getElementById("locationTitle").innerHTML =
+      translations[lang].locationTitle;
+
+      document.getElementById("mapBtn").innerHTML =
+      translations[lang].mapBtn;
+
+      document.getElementById("countTitle").innerHTML =
+      translations[lang].countTitle;
+
+      document.getElementById("galleryTitle").innerHTML =
+      translations[lang].galleryTitle;
+
+      document.getElementById("rsvpTitle").innerHTML =
+      translations[lang].rsvpTitle;
+
+      document.getElementById("rsvpText").innerHTML =
+      translations[lang].rsvpText;
+
+      document.getElementById("footerText").innerHTML =
+      translations[lang].footerText;
+
+      if(lang === "ar" || lang === "ku"){
+
+        document.body.dir = "rtl";
+
+      }else{
+
+        document.body.dir = "ltr";
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
